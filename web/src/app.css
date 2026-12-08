@@ -1,0 +1,20 @@
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('./assets/cortex-display.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  font-synthesis: style;
+  text-rendering: optimizeLegibility;
+  --mark-danger: #ff584c;
+  --mark-alert: #ffb846;
+  --mark-emergency: #4ea0ff;
+  --mark-people: #46e4c6;
+  --mark-traffic: #eeeee4;
+}
+
+button { margin: 0; }
+svg { overflow: visible; }

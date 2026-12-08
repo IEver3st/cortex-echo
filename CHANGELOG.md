@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 (2026-12-07)
+
+### Added
+- Detailed per-sound help descriptions in the Echo settings tab for all 24 sounds, plus shape and colour picker help text across all 5 languages (English, Spanish, French, German, Brazilian Portuguese)
+- Full Svelte NUI source code (web/src) published in the open-source GitHub repository alongside pre-built releases
+
+### Changed
+- Relicensed Cortex Echo under the MIT License (open source on GitHub)
+- Expanded settings help text for Show sound marks, Size, Density and Preview
+
 ## 1.0.0 (2026-11-13)
 
 ### Added

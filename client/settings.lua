@@ -100,11 +100,12 @@ local function fields(limit)
         local on = { [ENABLED] = true, [kindKey(kind)] = true }
         local custom = { [ENABLED] = true, [kindKey(kind)] = true, [PALETTE] = 'custom' }
         described[kind] = Looks.describe(kind)
-        list[#list + 1] = { key = kindKey(kind), type = 'toggle', section = sounds, label = name, description = described[kind], showWhen = shown }
+        local help = locale('kind_line'):gsub('{help}', function() return locale('kind_help_' .. kind) end):gsub('{look}', function() return described[kind] end)
+        list[#list + 1] = { key = kindKey(kind), type = 'toggle', section = sounds, label = name, description = help, showWhen = shown }
         if looksLeft > 0 then
             looksLeft = looksLeft - 1
-            list[#list + 1] = { key = shapeKey(kind), type = 'select', section = sounds, label = (locale('shape_label'):gsub('{kind}', name)), options = shapes, showWhen = on }
-            list[#list + 1] = { key = colorKey(kind), type = 'color', section = sounds, label = (locale('color_label'):gsub('{kind}', name)), options = colors, custom = true, showWhen = custom }
+            list[#list + 1] = { key = shapeKey(kind), type = 'select', section = sounds, label = (locale('shape_label'):gsub('{kind}', name)), description = (locale('shape_help'):gsub('{kind}', name)), options = shapes, showWhen = on }
+            list[#list + 1] = { key = colorKey(kind), type = 'color', section = sounds, label = (locale('color_label'):gsub('{kind}', name)), description = (locale('color_help'):gsub('{kind}', name)), options = colors, custom = true, showWhen = custom }
         end
     end
     return list

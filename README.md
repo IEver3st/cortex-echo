@@ -1,10 +1,12 @@
 # Cortex Echo
 
-[![Cortex Echo](https://raw.githubusercontent.com/IEver3st/gsd-tebex-media/main/heroes/echo.jpg)](https://gsdmods.com/scripts/cortex-echo?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo)
+[![Cortex Echo](https://raw.githubusercontent.com/IEver3st/gsd-tebex-media/main/heroes/echo.jpg)](https://gsdmods.com/scripts/cortex-echo?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1)
 
-**[Download Latest Release (v1.0.0)](https://github.com/IEver3st/cortex-echo/releases/latest)** · [Product Page](https://gsdmods.com/scripts/cortex-echo?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo) · [All 36 Cortex Scripts](https://gsdmods.com/scripts?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo) · [Docs](https://gsdmods.com/docs?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo) · [Discord](https://discord.com/invite/gsdmods)
+**[Download Latest Release (v1.1.0)](https://github.com/IEver3st/cortex-echo/releases/latest)** · [Product Page](https://gsdmods.com/scripts/cortex-echo?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1) · [All Cortex Scripts](https://gsdmods.com/scripts?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1) · [Docs](https://gsdmods.com/docs?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1) · [Discord](https://discord.com/invite/gsdmods)
 
-> **Free direct download — no Tebex checkout or Asset Escrow required.** Download the ready-to-drop `cortex-echo-1.0.0.zip` from [GitHub Releases](https://github.com/IEver3st/cortex-echo/releases/latest) and extract `cortex-echo` into your FiveM `resources/` folder.
+> **Free & open source ([MIT License](LICENSE)) — no Tebex checkout or Asset Escrow required.** Download the ready-to-drop `cortex-echo-1.1.0.zip` (pre-built NUI included) from [GitHub Releases](https://github.com/IEver3st/cortex-echo/releases/latest) and extract `cortex-echo` into your FiveM `resources/` folder, or clone the repository to modify and rebuild the Svelte NUI from source.
+
+Version 1.1.0
 
 Sound marks for deaf and hard-of-hearing players. What a hearing player would hear is drawn into the world as small glowing marks lying flat on the ground, walls, props and parked vehicles. Each sound starts at whatever made it and spreads outward as a wave, densest at the source and thinning with distance. Louder sounds reach further. Colour and shape say what it is, and each player can pick both for every sound.
 
@@ -61,12 +63,29 @@ By default, sound stops at solid walls: marks never appear on the far side of a 
 
 ## Install
 
-1. Drop `cortex-echo` into your resources folder.
-2. Add `ensure cortex-echo` to `server.cfg`, after `ensure cortex-lib`.
+1. Download `cortex-echo-1.1.0.zip` from [GitHub Releases](https://github.com/IEver3st/cortex-echo/releases/latest) and extract the `cortex-echo` folder into your `resources/` directory (do not rename the folder).
+2. Install [cortex-lib](https://github.com/IEver3st/cortex-lib/releases/latest) 3.7.0 or newer.
+3. Add `ensure cortex-echo` to `server.cfg`, after `ensure cortex-lib`.
+
+## Updating
+
+Drop-in update from `1.0.0`: replace the `cortex-echo` folder (keep your `config.lua`) and restart the resource. No config or database changes required.
+
+## Building the NUI from source
+
+Pre-built NUI files live in `web/dist/` and ship in every GitHub Release zip, so server owners do not need Node or Bun. If you edit the Svelte NUI in `web/src/`:
+
+```bash
+cd web
+bun install
+bun run build   # outputs to web/dist/
+bun run check   # svelte-check type checking
+bun run dev     # browser preview with mock cues on port 5197
+```
 
 ## For players
 
-- Settings are in Cortex settings (I by default, or `/echo`), on the **Echo** tab: turn Echo on, pick which sounds to show, and set the mark size and the density. Sounds are grouped into Danger, Vehicles, Crashes and breaking, People and Other. Under each sound you pick its shape and colour, and **Colours** at the top swaps in a colourblind-safe preset. Each sound's row names its marks (for example "Red diamonds"); the name updates the next time Settings opens.
+- Settings are in Cortex settings (I by default, or `/echo`), on the **Echo** tab: turn Echo on, pick which sounds to show, and set the mark size and the density. Sounds are grouped into Danger, Vehicles, Crashes and breaking, People and Other. Under each sound you pick its shape and colour, and **Colours** at the top swaps in a colourblind-safe preset. Each sound's row explains what triggers it and names its marks (for example "Red diamonds"); the name updates the next time Settings opens.
 - Size picks between many small marks and fewer, bigger ones. Density sets how closely they are packed and how many can show at once; Low is lighter on slower PCs.
 - **Play sample** plays every shown sound around your character for a few seconds. Settings blurs the game behind it, so after changing a shape or colour the sample plays again as you close Settings, where you can see it clearly.
 - Settings save per player. Choices made in the old `/echo` panel carry over.
@@ -154,26 +173,33 @@ Nothing runs while a player has Echo off. With it on and nothing audible, the ma
 - Shapes and colours are a texture name and a tint on marks that are drawn anyway, so customising them costs nothing per frame. A shape's textures load the first time a sound uses it.
 - The UI only receives the off-screen pips while there are any, and only when they change.
 
+## License
+
+Cortex Echo is open source under the [MIT License](LICENSE).
+
+- The bundled Barlow Condensed font (`web/dist/barlow-condensed-OFL.txt`) is copyright 2017 The Barlow Project Authors and licensed under the SIL Open Font License 1.1.
+- Grand Theft Auto and related names, places and brands belong to Rockstar Games and Take-Two Interactive. Not approved, sponsored, or endorsed by Rockstar Games.
+
 ## More from Cortex
 
-Cortex Echo is free and stays free. All 36 Cortex scripts share one free library ([`cortex-lib`](https://github.com/IEver3st/cortex-lib)) and one consistent UI, with native cross-script integrations and zero conflicts.
+Cortex Echo is free and open source. All Cortex scripts share one free library ([`cortex-lib`](https://github.com/IEver3st/cortex-lib)) and one consistent UI, with native cross-script integrations and zero conflicts.
 
 ### Flagship Paid Suites & Scripts
 
 | Police & Tactical | Economy & World | Core UI & Vehicles |
 | --- | --- | --- |
-| [**Cortex MDT**](https://gsdmods.com/scripts/cortex-mdt?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo): Full police MDT + Dispatch included free | [**Cortex Banking**](https://gsdmods.com/scripts/cortex-banking?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo): 4 banks, rebuilt 3D ATMs, cards, credit scores & loans | [**Cortex HUD**](https://gsdmods.com/scripts/cortex-hud?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo): HUD Studio with three built-in layouts |
-| [**Cortex PolCam**](https://gsdmods.com/scripts/cortex-polcam?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo): FLIR helicopter camera with tracking & ground link | [**Cortex Vending**](https://gsdmods.com/scripts/cortex-vending?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo): Player-owned vending machines with 105 3D products | [**Cortex Handling**](https://gsdmods.com/scripts/cortex-handling?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo): Live in-game vehicle handling editor & exporter |
-| [**Cortex Dispatch**](https://gsdmods.com/scripts/cortex-dispatch?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo): Live alerts, unit routing & panic calls | [**Cortex Caseboard**](https://gsdmods.com/scripts/cortex-caseboard?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo): Detective corkboards with red strings & 18 card types | [**Cortex Multicharacter**](https://gsdmods.com/scripts/cortex-multicharacter?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo): Character roster, dossier & ID registration |
-| [**Cortex Radar**](https://gsdmods.com/scripts/cortex-radar?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo): Handheld 3D police radar gun | [**Cortex Whiteboard**](https://gsdmods.com/scripts/cortex-whiteboard?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo): 28 drawable boards with city maps & physics | [**Cortex Rewind**](https://gsdmods.com/scripts/cortex-rewind?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo): Forza-style vehicle rewind in FiveM |
-| [**Cortex Arges**](https://gsdmods.com/scripts/cortex-arges?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo) · [**Radio**](https://gsdmods.com/scripts/cortex-radio?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo) · [**SceneKit**](https://gsdmods.com/scripts/cortex-scenekit?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo) | [**Cortex Computer**](https://gsdmods.com/scripts/cortex-computer?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo): In-world playable computers & monitors | [**Cortex Chat**](https://gsdmods.com/scripts/cortex-chat?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo) · [**Spawn**](https://gsdmods.com/scripts/cortex-spawn?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo) · [**Emote Studio**](https://gsdmods.com/scripts/cortex-emote-studio?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo) |
+| [**Cortex MDT**](https://gsdmods.com/scripts/cortex-mdt?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1): Full police MDT + Dispatch included free | [**Cortex Banking**](https://gsdmods.com/scripts/cortex-banking?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1): 4 banks, rebuilt 3D ATMs, cards, credit scores & loans | [**Cortex HUD**](https://gsdmods.com/scripts/cortex-hud?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1): HUD Studio with three built-in layouts |
+| [**Cortex PolCam**](https://gsdmods.com/scripts/cortex-polcam?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1): FLIR helicopter camera with tracking & ground link | [**Cortex Vending**](https://gsdmods.com/scripts/cortex-vending?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1): Player-owned vending machines with 105 3D products | [**Cortex Handling**](https://gsdmods.com/scripts/cortex-handling?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1): Live in-game vehicle handling editor & exporter |
+| [**Cortex Dispatch**](https://gsdmods.com/scripts/cortex-dispatch?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1): Live alerts, unit routing & panic calls | [**Cortex Caseboard**](https://gsdmods.com/scripts/cortex-caseboard?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1): Detective corkboards with red strings & 18 card types | [**Cortex Multicharacter**](https://gsdmods.com/scripts/cortex-multicharacter?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1): Character roster, dossier & ID registration |
+| [**Cortex Radar**](https://gsdmods.com/scripts/cortex-radar?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1): Handheld 3D police radar gun | [**Cortex Whiteboard**](https://gsdmods.com/scripts/cortex-whiteboard?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1): 28 drawable boards with city maps & physics | [**Cortex Rewind**](https://gsdmods.com/scripts/cortex-rewind?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1): Forza-style vehicle rewind in FiveM |
+| [**Cortex Arges**](https://gsdmods.com/scripts/cortex-arges?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1) · [**Radio**](https://gsdmods.com/scripts/cortex-radio?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1) · [**SceneKit**](https://gsdmods.com/scripts/cortex-scenekit?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1) | [**Cortex Computer**](https://gsdmods.com/scripts/cortex-computer?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1): In-world playable computers & monitors | [**Cortex Chat**](https://gsdmods.com/scripts/cortex-chat?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1) · [**Spawn**](https://gsdmods.com/scripts/cortex-spawn?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1) · [**Emote Studio**](https://gsdmods.com/scripts/cortex-emote-studio?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1) |
 
 ### Save with Bundles (One-Time or All-Access)
 
-- [**Cortex Complete**](https://gsdmods.com/scripts/cortex-complete?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo) — One-time lifetime bundle, no subscription.
-- [**Cortex LEO Kit**](https://gsdmods.com/scripts/cortex-leo-kit?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo) — Complete unified police stack (`MDT`, `Dispatch`, `PolCam`, `Radar`, `ALPR`, `Arges`, `Radio`, `SceneKit`, `Caseboard`, `Whiteboard`, `Flashlight`, `Binoculars`).
-- [**Cortex Interface Kit**](https://gsdmods.com/scripts/cortex-interface-kit?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo) — Complete core UI stack (`HUD`, `Chat`, `Spawn`, `Multicharacter`, `Loading Screen`).
-- [**Cortex All-Access**](https://gsdmods.com/scripts/cortex-all-access?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo) — Every current paid script + every future release on day one.
+- [**Cortex Complete**](https://gsdmods.com/scripts/cortex-complete?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1) — One-time lifetime bundle, no subscription.
+- [**Cortex LEO Kit**](https://gsdmods.com/scripts/cortex-leo-kit?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1) — Complete unified police stack (`MDT`, `Dispatch`, `PolCam`, `Radar`, `ALPR`, `Arges`, `Radio`, `SceneKit`, `Caseboard`, `Whiteboard`, `Flashlight`, `Binoculars`).
+- [**Cortex Interface Kit**](https://gsdmods.com/scripts/cortex-interface-kit?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1) — Complete core UI stack (`HUD`, `Chat`, `Spawn`, `Multicharacter`, `Loading Screen`).
+- [**Cortex All-Access**](https://gsdmods.com/scripts/cortex-all-access?utm_source=github&utm_medium=readme&utm_campaign=cortex-echo-1-1) — Every current paid script + every future release on day one.
 
 ### All Free Cortex Scripts on GitHub
 

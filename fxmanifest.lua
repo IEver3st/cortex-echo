@@ -7,7 +7,7 @@ description 'Sound marks for deaf and hard-of-hearing players'
 
 dependency 'cortex-lib'
 lua54 'yes'
-version '1.0.0'
+version '1.1.0'
 
 shared_scripts {
     'config.lua',
